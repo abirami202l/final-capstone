@@ -1,0 +1,238 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 970" width="1400" height="970" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .title { font-size: 22px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-size: 13px; fill: #475569; }
+      .box { fill: #ffffff; stroke: #334155; stroke-width: 1.6; rx: 8; }
+      .hdr { fill: #1e3a8a; }
+      .hdr-junc { fill: #0f766e; }
+      .hdr-text { font-size: 13.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.4px; }
+      .col { font-size: 12px; fill: #1e293b; font-family: Consolas, monospace; }
+      .col-type { font-size: 11px; fill: #64748b; font-family: Consolas, monospace; }
+      .pk { fill: #fef3c7; stroke: #d97706; stroke-width: 1; }
+      .pk-txt { font-size: 9.5px; font-weight: 700; fill: #92400e; }
+      .fk { fill: #dbeafe; stroke: #2563eb; stroke-width: 1; }
+      .fk-txt { font-size: 9.5px; font-weight: 700; fill: #1e40af; }
+      .uk { fill: #ede9fe; stroke: #7c3aed; stroke-width: 1; }
+      .uk-txt { font-size: 9.5px; font-weight: 700; fill: #5b21b6; }
+      .rel { fill: none; stroke: #475569; stroke-width: 1.8; }
+      .rel-label { font-size: 11px; font-weight: 600; fill: #334155; background: #f8fafc; }
+      .card { font-size: 12px; font-weight: 700; fill: #0f172a; }
+      .divider { stroke: #e2e8f0; stroke-width: 1; }
+    </style>
+  </defs>
+
+  <rect width="1400" height="970" class="bg"/>
+
+  <!-- Header & Legend -->
+  <text x="50" y="38" class="title">Gig Workforce &amp; Freelance Talent Marketplace — Entity-Relationship Diagram (3NF)</text>
+  <text x="50" y="60" class="subtitle">Database: GigMarketplaceDB (T-SQL / Microsoft SQL Server) | 9 Entities (7 Core + 2 Many-to-Many Junction Tables)</text>
+
+  <rect x="960" y="22" width="380" height="44" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <rect x="975" y="34" width="24" height="18" rx="3" class="pk"/><text x="981" y="47" class="pk-txt">PK</text>
+  <text x="1005" y="47" class="subtitle">Primary Key</text>
+  <rect x="1085" y="34" width="24" height="18" rx="3" class="fk"/><text x="1091" y="47" class="fk-txt">FK</text>
+  <text x="1115" y="47" class="subtitle">Foreign Key</text>
+  <rect x="1195" y="34" width="24" height="18" rx="3" class="uk"/><text x="1201" y="47" class="uk-txt">UK</text>
+  <text x="1225" y="47" class="subtitle">Unique</text>
+
+  <!-- ==================== RELATIONSHIPS ==================== -->
+  <!-- 1. CLIENTS (1) -> (N) JOBS -->
+  <path d="M 340 195 L 530 195" class="rel"/>
+  <text x="350" y="187" class="card">1</text>
+  <text x="510" y="187" class="card">*</text>
+  <text x="415" y="187" class="rel-label">posts</text>
+
+  <!-- 2. JOBS (1) -> (N) JOB_SKILLS -->
+  <path d="M 840 185 L 1030 185" class="rel"/>
+  <text x="850" y="177" class="card">1</text>
+  <text x="1010" y="177" class="card">*</text>
+  <text x="910" y="177" class="rel-label">requires</text>
+
+  <!-- 3. SKILLS (1) -> (N) JOB_SKILLS -->
+  <path d="M 1185 360 L 1185 260" class="rel"/>
+  <text x="1193" y="348" class="card">1</text>
+  <text x="1193" y="278" class="card">*</text>
+  <text x="1195" y="314" class="rel-label">tagged_in</text>
+
+  <!-- 4. SKILLS (1) -> (N) FREELANCER_SKILLS -->
+  <path d="M 1185 510 L 1185 630" class="rel"/>
+  <text x="1193" y="528" class="card">1</text>
+  <text x="1193" y="618" class="card">*</text>
+  <text x="1195" y="574" class="rel-label">assigned_to</text>
+
+  <!-- 5. FREELANCERS (1) -> (N) FREELANCER_SKILLS -->
+  <path d="M 840 555 L 935 555 L 935 705 L 1030 705" class="rel"/>
+  <text x="850" y="547" class="card">1</text>
+  <text x="1010" y="697" class="card">*</text>
+  <text x="945" y="635" class="rel-label">possesses</text>
+
+  <!-- 6. FREELANCERS (1) -> (N) PROPOSALS -->
+  <path d="M 530 495 L 360 495" class="rel"/>
+  <text x="510" y="487" class="card">1</text>
+  <text x="372" y="487" class="card">*</text>
+  <text x="422" y="487" class="rel-label">submits</text>
+
+  <!-- 7. JOBS (1) -> (N) PROPOSALS -->
+  <path d="M 530 275 L 445 275 L 445 430 L 360 430" class="rel"/>
+  <text x="510" y="267" class="card">1</text>
+  <text x="372" y="422" class="card">*</text>
+  <text x="453" y="355" class="rel-label">receives</text>
+
+  <!-- 8. PROPOSALS (1) -> (0..1) CONTRACTS -->
+  <path d="M 200 620 L 200 675" class="rel"/>
+  <text x="208" y="636" class="card">1</text>
+  <text x="208" y="666" class="card">0..1</text>
+  <text x="210" y="652" class="rel-label">becomes</text>
+
+  <!-- 9. CONTRACTS (1) -> (0..1) REVIEWS -->
+  <path d="M 360 805 L 530 805" class="rel"/>
+  <text x="372" y="797" class="card">1</text>
+  <text x="498" y="797" class="card">0..1</text>
+  <text x="422" y="797" class="rel-label">receives</text>
+
+  <!-- ==================== ENTITY BOXES ==================== -->
+
+  <!-- 1. CLIENTS -->
+  <g transform="translate(50, 110)">
+    <rect width="290" height="175" class="box"/>
+    <path d="M 0 8 Q 0 0 8 0 L 282 0 Q 290 0 290 8 L 290 32 L 0 32 Z" class="hdr"/>
+    <text x="14" y="21" class="hdr-text">CLIENTS</text>
+    <rect x="10" y="42" width="22" height="16" rx="3" class="pk"/><text x="15" y="54" class="pk-txt">PK</text>
+    <text x="40" y="54" class="col">client_id</text><text x="195" y="54" class="col-type">INT IDENTITY</text>
+    <text x="40" y="78" class="col">full_name</text><text x="195" y="78" class="col-type">NVARCHAR(100)</text>
+    <rect x="10" y="88" width="22" height="16" rx="3" class="uk"/><text x="15" y="100" class="uk-txt">UK</text>
+    <text x="40" y="100" class="col">email</text><text x="195" y="100" class="col-type">NVARCHAR(150)</text>
+    <text x="40" y="124" class="col">company_name</text><text x="195" y="124" class="col-type">NVARCHAR(150)</text>
+    <text x="40" y="148" class="col">created_at</text><text x="195" y="148" class="col-type">DATETIME2(0)</text>
+  </g>
+
+  <!-- 2. JOBS -->
+  <g transform="translate(530, 100)">
+    <rect width="310" height="220" class="box"/>
+    <path d="M 0 8 Q 0 0 8 0 L 302 0 Q 310 0 310 8 L 310 32 L 0 32 Z" class="hdr"/>
+    <text x="14" y="21" class="hdr-text">JOBS</text>
+    <rect x="10" y="42" width="22" height="16" rx="3" class="pk"/><text x="15" y="54" class="pk-txt">PK</text>
+    <text x="40" y="54" class="col">job_id</text><text x="205" y="54" class="col-type">INT IDENTITY</text>
+    <rect x="10" y="65" width="22" height="16" rx="3" class="fk"/><text x="15" y="77" class="fk-txt">FK</text>
+    <text x="40" y="77" class="col">client_id</text><text x="205" y="77" class="col-type">INT NOT NULL</text>
+    <text x="40" y="101" class="col">title</text><text x="205" y="101" class="col-type">NVARCHAR(150)</text>
+    <text x="40" y="125" class="col">description</text><text x="205" y="125" class="col-type">NVARCHAR(1000)</text>
+    <text x="40" y="149" class="col">budget</text><text x="205" y="149" class="col-type">DECIMAL(12,2)</text>
+    <text x="40" y="173" class="col">status</text><text x="205" y="173" class="col-type">NVARCHAR(20)</text>
+    <text x="40" y="197" class="col">created_at</text><text x="205" y="197" class="col-type">DATETIME2(0)</text>
+  </g>
+
+  <!-- 3. JOB_SKILLS (Junction) -->
+  <g transform="translate(1030, 110)">
+    <rect width="310" height="150" class="box"/>
+    <path d="M 0 8 Q 0 0 8 0 L 302 0 Q 310 0 310 8 L 310 32 L 0 32 Z" class="hdr-junc"/>
+    <text x="14" y="21" class="hdr-text">JOB_SKILLS (Junction)</text>
+    <rect x="8" y="42" width="44" height="16" rx="3" class="pk"/><text x="12" y="54" class="pk-txt">PK,FK</text>
+    <text x="60" y="54" class="col">job_id</text><text x="205" y="54" class="col-type">INT NOT NULL</text>
+    <rect x="8" y="66" width="44" height="16" rx="3" class="pk"/><text x="12" y="78" class="pk-txt">PK,FK</text>
+    <text x="60" y="78" class="col">skill_id</text><text x="205" y="78" class="col-type">INT NOT NULL</text>
+    <text x="60" y="104" class="col">is_mandatory</text><text x="205" y="104" class="col-type">BIT NOT NULL</text>
+  </g>
+
+  <!-- 4. SKILLS -->
+  <g transform="translate(1030, 360)">
+    <rect width="310" height="150" class="box"/>
+    <path d="M 0 8 Q 0 0 8 0 L 302 0 Q 310 0 310 8 L 310 32 L 0 32 Z" class="hdr"/>
+    <text x="14" y="21" class="hdr-text">SKILLS</text>
+    <rect x="10" y="42" width="22" height="16" rx="3" class="pk"/><text x="15" y="54" class="pk-txt">PK</text>
+    <text x="40" y="54" class="col">skill_id</text><text x="205" y="54" class="col-type">INT IDENTITY</text>
+    <rect x="10" y="66" width="22" height="16" rx="3" class="uk"/><text x="15" y="78" class="uk-txt">UK</text>
+    <text x="40" y="78" class="col">skill_name</text><text x="205" y="78" class="col-type">NVARCHAR(80)</text>
+    <text x="40" y="104" class="col">category</text><text x="205" y="104" class="col-type">NVARCHAR(80)</text>
+  </g>
+
+  <!-- 5. FREELANCERS -->
+  <g transform="translate(530, 390)">
+    <rect width="310" height="205" class="box"/>
+    <path d="M 0 8 Q 0 0 8 0 L 302 0 Q 310 0 310 8 L 310 32 L 0 32 Z" class="hdr"/>
+    <text x="14" y="21" class="hdr-text">FREELANCERS</text>
+    <rect x="10" y="42" width="22" height="16" rx="3" class="pk"/><text x="15" y="54" class="pk-txt">PK</text>
+    <text x="40" y="54" class="col">freelancer_id</text><text x="205" y="54" class="col-type">INT IDENTITY</text>
+    <text x="40" y="78" class="col">full_name</text><text x="205" y="78" class="col-type">NVARCHAR(100)</text>
+    <rect x="10" y="88" width="22" height="16" rx="3" class="uk"/><text x="15" y="100" class="uk-txt">UK</text>
+    <text x="40" y="100" class="col">email</text><text x="205" y="100" class="col-type">NVARCHAR(150)</text>
+    <text x="40" y="124" class="col">hourly_rate</text><text x="205" y="124" class="col-type">DECIMAL(10,2)</text>
+    <text x="40" y="148" class="col">lifetime_earnings</text><text x="205" y="148" class="col-type">DECIMAL(14,2)</text>
+    <text x="40" y="172" class="col">created_at</text><text x="205" y="172" class="col-type">DATETIME2(0)</text>
+  </g>
+
+  <!-- 6. FREELANCER_SKILLS (Junction) -->
+  <g transform="translate(1030, 630)">
+    <rect width="310" height="150" class="box"/>
+    <path d="M 0 8 Q 0 0 8 0 L 302 0 Q 310 0 310 8 L 310 32 L 0 32 Z" class="hdr-junc"/>
+    <text x="14" y="21" class="hdr-text">FREELANCER_SKILLS (Junction)</text>
+    <rect x="8" y="42" width="44" height="16" rx="3" class="pk"/><text x="12" y="54" class="pk-txt">PK,FK</text>
+    <text x="60" y="54" class="col">freelancer_id</text><text x="205" y="54" class="col-type">INT NOT NULL</text>
+    <rect x="8" y="66" width="44" height="16" rx="3" class="pk"/><text x="12" y="78" class="pk-txt">PK,FK</text>
+    <text x="60" y="78" class="col">skill_id</text><text x="205" y="78" class="col-type">INT NOT NULL</text>
+    <text x="60" y="104" class="col">proficiency_level</text><text x="205" y="104" class="col-type">NVARCHAR(20)</text>
+  </g>
+
+  <!-- 7. PROPOSALS -->
+  <g transform="translate(40, 370)">
+    <rect width="320" height="250" class="box"/>
+    <path d="M 0 8 Q 0 0 8 0 L 312 0 Q 320 0 320 8 L 320 32 L 0 32 Z" class="hdr"/>
+    <text x="14" y="21" class="hdr-text">PROPOSALS</text>
+    <rect x="10" y="42" width="22" height="16" rx="3" class="pk"/><text x="15" y="54" class="pk-txt">PK</text>
+    <text x="62" y="54" class="col">proposal_id</text><text x="212" y="54" class="col-type">INT IDENTITY</text>
+    <rect x="10" y="66" width="44" height="16" rx="3" class="fk"/><text x="14" y="78" class="fk-txt">FK,UK</text>
+    <text x="62" y="78" class="col">job_id</text><text x="212" y="78" class="col-type">INT NOT NULL</text>
+    <rect x="10" y="90" width="44" height="16" rx="3" class="fk"/><text x="14" y="102" class="fk-txt">FK,UK</text>
+    <text x="62" y="102" class="col">freelancer_id</text><text x="212" y="102" class="col-type">INT NOT NULL</text>
+    <text x="62" y="126" class="col">bid_amount</text><text x="212" y="126" class="col-type">DECIMAL(12,2)</text>
+    <text x="62" y="150" class="col">cover_letter</text><text x="212" y="150" class="col-type">NVARCHAR(1000)</text>
+    <text x="62" y="174" class="col">skill_match_score</text><text x="212" y="174" class="col-type">DECIMAL(5,2)</text>
+    <text x="62" y="198" class="col">status</text><text x="212" y="198" class="col-type">NVARCHAR(20)</text>
+    <text x="62" y="222" class="col">submitted_at</text><text x="212" y="222" class="col-type">DATETIME2(0)</text>
+    <text x="12" y="242" class="col-type">UK: UQ_proposals_job_freelancer (BR2)</text>
+  </g>
+
+  <!-- 8. CONTRACTS -->
+  <g transform="translate(40, 675)">
+    <rect width="320" height="270" class="box"/>
+    <path d="M 0 8 Q 0 0 8 0 L 312 0 Q 320 0 320 8 L 320 32 L 0 32 Z" class="hdr"/>
+    <text x="14" y="21" class="hdr-text">CONTRACTS</text>
+    <rect x="10" y="42" width="22" height="16" rx="3" class="pk"/><text x="15" y="54" class="pk-txt">PK</text>
+    <text x="62" y="54" class="col">contract_id</text><text x="212" y="54" class="col-type">INT IDENTITY</text>
+    <rect x="10" y="64" width="44" height="16" rx="3" class="fk"/><text x="14" y="76" class="fk-txt">FK,UK</text>
+    <text x="62" y="76" class="col">proposal_id</text><text x="212" y="76" class="col-type">INT NOT NULL</text>
+    <text x="62" y="98" class="col">agreed_amount</text><text x="212" y="98" class="col-type">DECIMAL(12,2)</text>
+    <text x="62" y="120" class="col">commission_rate</text><text x="212" y="120" class="col-type">DECIMAL(5,4)</text>
+    <text x="62" y="142" class="col">commission_amount</text><text x="212" y="142" class="col-type">DECIMAL(12,2)</text>
+    <text x="62" y="164" class="col">freelancer_payout</text><text x="212" y="164" class="col-type">DECIMAL(12,2)</text>
+    <text x="62" y="186" class="col">status</text><text x="212" y="186" class="col-type">NVARCHAR(20)</text>
+    <text x="62" y="208" class="col">payment_status</text><text x="212" y="208" class="col-type">NVARCHAR(20)</text>
+    <text x="62" y="230" class="col">created_at</text><text x="212" y="230" class="col-type">DATETIME2(0)</text>
+    <text x="62" y="252" class="col">completed_at / paid_at</text><text x="212" y="252" class="col-type">DATETIME2(0)</text>
+  </g>
+
+  <!-- 9. REVIEWS -->
+  <g transform="translate(530, 715)">
+    <rect width="310" height="175" class="box"/>
+    <path d="M 0 8 Q 0 0 8 0 L 302 0 Q 310 0 310 8 L 310 32 L 0 32 Z" class="hdr"/>
+    <text x="14" y="21" class="hdr-text">REVIEWS</text>
+    <rect x="10" y="42" width="22" height="16" rx="3" class="pk"/><text x="15" y="54" class="pk-txt">PK</text>
+    <text x="62" y="54" class="col">review_id</text><text x="205" y="54" class="col-type">INT IDENTITY</text>
+    <rect x="10" y="66" width="44" height="16" rx="3" class="fk"/><text x="14" y="78" class="fk-txt">FK,UK</text>
+    <text x="62" y="78" class="col">contract_id</text><text x="205" y="78" class="col-type">INT NOT NULL</text>
+    <text x="62" y="102" class="col">rating</text><text x="205" y="102" class="col-type">INT (1..5)</text>
+    <text x="62" y="126" class="col">comment</text><text x="205" y="126" class="col-type">NVARCHAR(1000)</text>
+    <text x="62" y="150" class="col">reviewed_at</text><text x="205" y="150" class="col-type">DATETIME2(0)</text>
+  </g>
+
+  <!-- MongoDB Activity Log Note -->
+  <g transform="translate(960, 825)">
+    <rect width="380" height="105" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+    <text x="16" y="26" font-size="13" font-weight="700" fill="#065f46">MongoDB Companion Store (Python Track)</text>
+    <text x="16" y="48" font-size="12" fill="#064e3b">Collection: activity_log (db: gig_marketplace_logs)</text>
+    <text x="16" y="68" font-size="11.5" fill="#047857" font-family="Consolas, monospace">operation_name, related_record_id,</text>
+    <text x="16" y="86" font-size="11.5" fill="#047857" font-family="Consolas, monospace">performed_by, timestamp, details{}</text>
+  </g>
+</svg>
